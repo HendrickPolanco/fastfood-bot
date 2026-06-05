@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BurgerX Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>BurgerX Dashboard</h1>
+  <nav>
+    <button class="active" onclick="showSection('orders', this)">Orders</button>
+    <button onclick="showSection('history', this)">History</button>
+    <button onclick="showSection('menu', this)">Menu</button>
+    <button onclick="logout()" style="color:#ff4444;">Logout</button>
+</nav>
+</header>
+
+<main>
+
+  <div id="orders" class="section active">
+    <div class="section-header">
+      <p class="page-title">Orders</p>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setOrderFilter('active', this)">Active</button>
+        <button class="filter-tab" onclick="setOrderFilter('all', this)">All</button>
+      </div>
+      <button class="refresh-btn" onclick="loadOrders()">Refresh</button>
+      <span class="auto-refresh" id="last-updated"></span>
+    </div>
+    <div class="order-grid" id="order-grid">
+      <p class="empty-state">Loading orders...</p>
+    </div>
+  </div>
+
+  <div id="history" class="section">
+    <div class="section-header">
+      <p class="page-title">History</p>
+    </div>
+    <div class="filters-row">
+      <input type="date" id="filter-date" class="filter-input" onchange="loadHistory()">
+      <select id="filter-status" class="filter-input" onchange="loadHistory()">
+        <option value="">All statuses</option>
+        <option value="new">New</option>
+        <option value="preparing">Preparing</option>
+        <option value="ready">Ready</option>
+        <option value="delivered">Delivered</option>
+      </select>
+      <select id="filter-payment" class="filter-input" onchange="loadHistory()">
+        <option value="">All payments</option>
+        <option value="paid">Paid</option>
+        <option value="pending">Pending</option>
+      </select>
+      <button class="refresh-btn" onclick="clearHistoryFilters()">Clear filters</button>
+    </div>
+    <table class="menu-table" id="history-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th>Method</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="history-body">
+        <tr><td colspan="7" class="empty-state">Loading history...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="menu" class="section">
+    <p class="page-title">Menu</p>
+    <table class="menu-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="menu-body">
+        <tr><td colspan="5" class="empty-state">Loading menu...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
